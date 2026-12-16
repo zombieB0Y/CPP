@@ -1,94 +1,41 @@
-# 42 C++ Modules (00 - 05)
+# 42 C++ Modules (`cpp00` – `cpp09`)
 
-This repository contains my solutions for the **C++ Piscine Modules 00 through 05** at 42.
-The goal of these modules is to transition from **C** to **Object-Oriented Programming (OOP)** using **C++98**.
+Complete set of ten standalone C++98 modules progressing from basic class encapsulation and manual memory management to polymorphism, custom exceptions, type casts, templates, and STL container algorithms.
 
-## 🛠️ General Rules
-* **Language:** C++98 Standard.
-* **Compilation:** `c++ -Wall -Wextra -Werror -std=c++98`
-* **Forbidden:**
-    * `*alloc`, `free`, `printf`.
-    * STL Containers (Vectors, Lists, Maps) *until Module 08*.
-    * `using namespace <ns>`.
+## Build Rules & Constraints
 
----
+- **Standard:** C++98 (`c++ -Wall -Wextra -Werror -std=c++98`)
+- **Design Conventions:** Orthodox Canonical Form (default constructor, copy constructor, copy assignment operator, destructor) from Module 02 onward; no `using namespace`; STL containers restricted until Module 08.
 
-## 📚 Module Breakdown
+## Module Overview
 
-### [Module 00: Namespace, Class, Member Functions](cpp00/)
-*Introduction to C++ syntax and basic OOP concepts.*
+| Module | Directory | Core Topics & Implemented Exercises |
+| :--- | :--- | :--- |
+| **00** | `cpp00/` | Namespaces, classes, streams, const-correctness (`ex00` Megaphone, `ex01` PhoneBook) |
+| **01** | `cpp01/` | `new`/`delete`, references vs. pointers, file I/O, member function pointers (`ex00`–`ex05`) |
+| **02** | `cpp02/` | Ad-hoc polymorphism, operator overloading, Orthodox Canonical Form, fixed-point numbers (`ex00`–`ex02`) |
+| **03** | `cpp03/` | Class inheritance, protected access, constructor/destructor chaining (`ex00`–`ex02`: ClapTrap, ScavTrap, FragTrap) |
+| **04** | `cpp04/` | Subtype polymorphism, virtual destructors, abstract classes, interfaces, deep copy (`ex00`–`ex03`) |
+| **05** | `cpp05/` | Exception handling, nested `std::exception` classes, abstract forms, Intern factory (`ex00`–`ex03`) |
+| **06** | `cpp06/` | C++ casts (`static_cast`, `reinterpret_cast`, `dynamic_cast`), runtime type identification (`ScalarConverter`, `Serializer`, `Base`/`A`/`B`/`C`) |
+| **07** | `cpp07/` | Function and class templates (`whatever`, `iter`, bounds-checked `Array<T>`) |
+| **08** | `cpp08/` | STL containers, iterators, algorithms (`easyfind`, `Span`, iterable `MutantStack`) |
+| **09** | `cpp09/` | Applied STL containers and sorting (`BitcoinExchange` with `std::map`, `RPN` evaluator, Ford-Johnson merge-insertion sort `PmergeMe`) |
 
-* **Key Concepts:**
-    * **Namespaces:** Avoiding naming collisions.
-    * **Classes & Objects:** Encapsulation of data and behavior.
-    * **Access Specifiers:** `public` vs `private`.
-    * **Input/Output Streams:** `std::cin`, `std::cout`, `std::endl`.
-    * **Initialization Lists:** Initializing const members and references.
-    * **Const correctness:** `const` member functions.
+## Tech Stack
 
-### [Module 01: Memory Allocation, Pointers, References](cpp01/)
-*Understanding memory management and the relationship between pointers and references.*
+- **Language:** C++98
+- **Build:** Standalone GNU `Makefile` per exercise
 
-* **Key Concepts:**
-    * **New & Delete:** Dynamic memory allocation in C++.
-    * **References (`&`):** Safer, non-null aliases for variables.
-    * **Pointers to Members:** Accessing class members via pointers.
-    * **The Switch Statement:** Clean control flow.
-    * **File I/O:** Reading and replacing text in files.
+## Quick Start
 
-### [Module 02: Ad-hoc Polymorphism, Operator Overloading](cpp02/)
-*Deep dive into classes, canonical forms, and number representation.*
+Each exercise builds independently from its directory:
 
-* **Key Concepts:**
-    * **Orthodox Canonical Form (OCF):** The 4 required functions for a robust class:
-        1.  Default Constructor
-        2.  Copy Constructor
-        3.  Copy Assignment Operator
-        4.  Destructor
-    * **Operator Overloading:** Customizing behavior for operators like `=`, `+`, `<<`.
-    * **Fixed-Point Numbers:** Implementing a number class that balances performance and precision (alternative to floating point).
+```bash
+git clone https://github.com/zombieB0Y/CPP.git
+cd CPP/cpp09/ex02
+make
+./PmergeMe 3 5 9 7 4
+```
 
-### [Module 03: Inheritance](cpp03/)
-*Building hierarchies and sharing code between classes.*
-
-* **Key Concepts:**
-    * **Inheritance:** Creating "Child" classes derived from "Parent" classes.
-    * **Access Specifiers:** The `protected` keyword.
-    * **Shadowing:** How derived classes can override base variables/functions.
-    * **Diamond Problem:** (Touched upon conceptually) Issues with multiple inheritance.
-
-### [Module 04: Subtype Polymorphism, Abstract Classes, Interfaces](cpp04/)
-*The most critical module for understanding strict OOP.*
-
-* **Key Concepts:**
-    * **Polymorphism:** Treating derived objects as their base class (`Animal* a = new Dog()`).
-    * **Virtual Functions:** Enabling dynamic dispatch (runtime decision making).
-    * **Abstract Classes:** Classes that cannot be instantiated (`= 0`).
-    * **Interfaces:** Pure abstract classes that define behavior contracts.
-    * **Virtual Destructors:** **CRITICAL** for preventing memory leaks when deleting derived objects via base pointers.
-    * **Deep vs. Shallow Copy:** Manually cloning memory to ensure independent objects.
-
-### [Module 05: Repetition and Exceptions](cpp05/)
-*A simulation of corporate bureaucracy to master robust error handling.*
-
-* **Key Concepts:**
-    * **Exception Handling:** Managing runtime errors gracefully using `try`, `catch`, and `throw` blocks.
-    * **Standard Exceptions:** Creating custom exception classes that inherit from `std::exception`.
-    * **Nested Classes:** Defining exceptions inside the scope of other classes (e.g., `Bureaucrat::GradeTooHighException`).
-    * **Control Flow:** Understanding how exceptions interrupt normal execution and trigger stack unwinding.
-    * **Abstract Classes (Recap):** Using `AForm` as a base for concrete forms (`Shrubbery`, `Robotomy`, `Pardon`).
-    * **Factory Pattern:** Dynamically creating specific form objects using a central "Intern" maker.
----
-
-## 🧠 Key Learnings & Pitfalls
-
-### 1. The Orthodox Canonical Form (OCF)
-Mandatory for classes that manage resources (like memory).
-```cpp
-class A {
-    public:
-        A();                            // Default
-        A(const A &copy);               // Copy Constructor
-        A &operator=(const A &other);   // Assignment Operator
-        ~A();                           // Destructor
-};
+Clean any exercise directory with `make clean` or `make fclean`.
